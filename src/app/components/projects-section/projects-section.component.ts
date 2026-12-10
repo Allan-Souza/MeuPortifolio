@@ -19,15 +19,15 @@ import { ProjectItem } from '../../data/profile.data';
           <article
             class="group flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 transition-colors duration-150 hover:border-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:hover:border-[#F59E0B]"
           >
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
               <h3
                 class="font-display text-lg font-bold tracking-tight text-zinc-900 group-hover:text-[#D97706] dark:text-[#EDEDED] dark:group-hover:text-[#F59E0B] transition-colors duration-150"
               >
                 {{ project.title }}
               </h3>
 
-              <!-- Links de Ação do Projeto -->
-              <div class="flex shrink-0 items-center gap-2">
+              <!-- Links de Ação do Projeto (sempre abaixo do título) -->
+              <div class="mt-3 flex flex-wrap items-center gap-2">
                 @for (link of project.links; track link.label) {
                   <a
                     [href]="link.url"
@@ -100,14 +100,14 @@ import { ProjectItem } from '../../data/profile.data';
                   </a>
                 }
               </div>
+
+              <p class="mt-3.5 text-sm leading-relaxed text-zinc-600 dark:text-[#A1A1AA]">
+                {{ project.description }}
+              </p>
             </div>
 
-            <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-[#A1A1AA]">
-              {{ project.description }}
-            </p>
-
             <!-- Badges da Stack -->
-            <div class="mt-4 flex flex-wrap gap-2" aria-label="Tecnologias utilizadas">
+            <div class="mt-5 flex flex-wrap gap-2" aria-label="Tecnologias utilizadas">
               @for (tech of project.stack; track tech) {
                 <span
                   class="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-100 px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#2E2E2E] dark:bg-[#121212] dark:text-[#EDEDED]/90"
