@@ -27,9 +27,9 @@ import { ToastService } from '../../services/toast.service';
       </div>
 
       <!-- Grid 2 Colunas: Cards de Contato (esquerda) + Formulário (direita) -->
-      <div class="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <div class="mt-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
         <!-- Coluna Esquerda: 5 Cards de Conexão -->
-        <div class="flex flex-col gap-3.5 lg:col-span-5">
+        <div class="flex h-full flex-col justify-between gap-3.5 lg:col-span-5">
           <!-- 1. E-mail com botão Copiar -->
           <div
             class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-4 transition-colors duration-150 hover:border-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:hover:border-[#F59E0B]"
@@ -297,9 +297,9 @@ import { ToastService } from '../../services/toast.service';
 
         <!-- Coluna Direita: Formulário de Mensagem -->
         <div
-          class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-7 dark:border-[#2E2E2E] dark:bg-[#1E1E1E] lg:col-span-7"
+          class="flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 dark:border-[#2E2E2E] dark:bg-[#1E1E1E] lg:col-span-7"
         >
-          <form (submit)="onSubmit($event)" class="space-y-5" novalidate>
+          <form (submit)="onSubmit($event)" class="flex h-full flex-col gap-4" novalidate>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
@@ -355,7 +355,7 @@ import { ToastService } from '../../services/toast.service';
               />
             </div>
 
-            <div>
+            <div class="flex flex-1 flex-col">
               <label
                 for="contact-message"
                 class="block font-display text-sm font-semibold text-zinc-800 dark:text-[#EDEDED]"
@@ -364,12 +364,12 @@ import { ToastService } from '../../services/toast.service';
               </label>
               <textarea
                 id="contact-message"
-                rows="5"
+                rows="4"
                 [value]="message()"
                 (input)="message.set($any($event.target).value)"
                 placeholder="Conte um pouco sobre o projeto ou como posso ajudar..."
                 required
-                class="mt-2 w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors duration-150 focus:border-[#F59E0B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/20 dark:border-[#2E2E2E] dark:bg-[#121212] dark:text-[#EDEDED] dark:placeholder:text-zinc-500 dark:focus:border-[#F59E0B]"
+                class="mt-2 w-full flex-1 resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors duration-150 focus:border-[#F59E0B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/20 dark:border-[#2E2E2E] dark:bg-[#121212] dark:text-[#EDEDED] dark:placeholder:text-zinc-500 dark:focus:border-[#F59E0B]"
               ></textarea>
             </div>
 
