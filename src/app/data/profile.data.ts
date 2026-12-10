@@ -349,6 +349,6 @@ export const PROFILE_DATA: ProfileData = {
     }
   },
   footer: {
-    text: 'Escaneado via NFC • Recife, PE'
+    text: '© 2026 Allan Victor Rodrigues Souza. Todos os direitos reservados.'
   }
 };

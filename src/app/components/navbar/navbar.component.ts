@@ -11,33 +11,33 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     <header
       class="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-[#FAFAFA]/90 backdrop-blur-md transition-colors duration-150 dark:border-[#2E2E2E]/80 dark:bg-[#121212]/90"
     >
-      <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
         <!-- Marca / Avatar + Nome -->
         <a
           href="#inicio"
           (click)="closeMenu()"
-          class="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] rounded-xl"
+          class="group flex min-w-0 items-center gap-2.5 sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] rounded-xl"
         >
           <div
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F59E0B] font-display text-sm font-bold tracking-tight text-[#121212] shadow-sm transition-transform duration-150 group-hover:scale-105"
+            class="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#F59E0B] font-display text-sm font-bold tracking-tight text-[#121212] shadow-sm transition-transform duration-150 group-hover:scale-105"
             aria-hidden="true"
           >
             {{ profile().identity.initials }}
           </div>
-          <div class="leading-tight">
+          <div class="min-w-0 leading-tight">
             <span
-              class="block font-display text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-[#EDEDED]"
+              class="block truncate font-display text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-[#EDEDED]"
             >
               {{ profile().navbar.brandName }}
             </span>
-            <span class="block text-[11px] font-medium text-zinc-500 dark:text-[#A1A1AA]">
+            <span class="hidden sm:block truncate text-[11px] font-medium text-zinc-500 dark:text-[#A1A1AA]">
               {{ profile().navbar.brandSubtitle }}
             </span>
           </div>
         </a>
 
         <!-- Navegação Desktop -->
-        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6">
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6">
           @for (link of profile().navbar.links; track link.href) {
             <a
               [href]="link.href"
@@ -49,19 +49,19 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
         </nav>
 
         <!-- Ações Direita: ThemeToggle + Botão Falar Comigo + Menu Mobile -->
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex shrink-0 items-center gap-2 sm:gap-3">
           <app-theme-toggle />
 
           <a
             [href]="profile().navbar.ctaHref"
             (click)="closeMenu()"
-            class="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3.5 sm:px-5 py-2 sm:py-2.5 font-display text-xs sm:text-sm font-bold text-[#121212] shadow-sm transition-all duration-150 hover:bg-[#D97706] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#121212]"
+            class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F59E0B] px-3 sm:px-5 py-2 sm:py-2.5 font-display text-xs sm:text-sm font-bold text-[#121212] shadow-sm transition-all duration-150 hover:bg-[#D97706] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#121212]"
           >
             <span>{{ profile().navbar.ctaLabel }}</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="15"
-              height="15"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -75,13 +75,13 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
             </svg>
           </a>
 
-          <!-- Botão Menu Mobile -->
+          <!-- Botão Menu Mobile / Tablet -->
           <button
             type="button"
             (click)="toggleMenu()"
             [attr.aria-expanded]="mobileMenuOpen()"
             aria-label="Abrir menu de navegação"
-            class="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors duration-150 hover:border-[#F59E0B] hover:text-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED]"
+            class="inline-flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors duration-150 hover:border-[#F59E0B] hover:text-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED]"
           >
             @if (mobileMenuOpen()) {
               <svg
@@ -121,11 +121,11 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
         </div>
       </div>
 
-      <!-- Dropdown Mobile -->
+      <!-- Dropdown Mobile / Tablet -->
       @if (mobileMenuOpen()) {
         <nav
           aria-label="Navegação mobile"
-          class="md:hidden border-t border-zinc-200 bg-white px-4 py-3 dark:border-[#2E2E2E] dark:bg-[#1E1E1E]"
+          class="lg:hidden border-t border-zinc-200 bg-white px-4 py-3 dark:border-[#2E2E2E] dark:bg-[#1E1E1E]"
         >
           <div class="flex flex-col gap-1">
             @for (link of profile().navbar.links; track link.href) {

@@ -32,9 +32,9 @@ import { ToastService } from '../../services/toast.service';
         <div class="flex flex-col gap-3.5 lg:col-span-5">
           <!-- 1. E-mail com botão Copiar -->
           <div
-            class="flex items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-4 transition-colors duration-150 hover:border-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:hover:border-[#F59E0B]"
+            class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-4 transition-colors duration-150 hover:border-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:hover:border-[#F59E0B]"
           >
-            <div class="flex min-w-0 items-center gap-3.5">
+            <div class="flex min-w-0 flex-1 items-center gap-3.5">
               <div
                 class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 text-[#D97706] dark:text-[#F59E0B]"
               >
@@ -373,10 +373,10 @@ import { ToastService } from '../../services/toast.service';
               ></textarea>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <div class="flex flex-col items-stretch justify-between gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4">
               <button
                 type="submit"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-6 py-3 font-display text-sm font-bold text-[#121212] shadow-sm transition-all duration-150 hover:bg-[#D97706] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1E1E1E]"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-6 py-3 font-display text-sm font-bold text-[#121212] shadow-sm transition-all duration-150 hover:bg-[#D97706] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1E1E1E]"
               >
                 <span>Enviar Mensagem</span>
                 <svg
@@ -396,7 +396,7 @@ import { ToastService } from '../../services/toast.service';
                 </svg>
               </button>
 
-              <span class="text-xs font-medium text-zinc-500 dark:text-[#A1A1AA]">
+              <span class="text-center text-xs font-medium text-zinc-500 sm:text-right dark:text-[#A1A1AA]">
                 {{ profile().sections.contact.responseNote }}
               </span>
             </div>

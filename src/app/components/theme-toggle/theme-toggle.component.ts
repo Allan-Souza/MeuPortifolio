@@ -17,7 +17,7 @@ import { ThemeService } from '../../services/theme.service';
       [attr.title]="
         themeService.theme() === 'dark' ? 'Mudar para Light Mode' : 'Mudar para Dark Mode'
       "
-      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors duration-150 hover:border-[#F59E0B] hover:text-[#F59E0B] active:scale-95 dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+      class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors duration-150 hover:border-[#F59E0B] hover:text-[#F59E0B] active:scale-95 dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
     >
       @if (themeService.theme() === 'dark') {
         <!-- Lucide Sun Icon -->

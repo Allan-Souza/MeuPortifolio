@@ -17,7 +17,7 @@ import { ProjectItem } from '../../data/profile.data';
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
         @for (project of projects(); track project.id) {
           <article
-            class="group rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 transition-colors duration-150 hover:border-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:hover:border-[#F59E0B]"
+            class="group flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 transition-colors duration-150 hover:border-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:hover:border-[#F59E0B]"
           >
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h3

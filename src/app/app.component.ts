@@ -23,12 +23,12 @@ import { ToastService } from './services/toast.service';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="min-h-dvh w-full bg-retro-grid">
+    <div class="min-h-dvh w-full overflow-x-hidden bg-retro-grid">
       <!-- Navbar Sticky com Navegação + ThemeToggle + Botão Falar Comigo -->
       <app-navbar class="block" [profile]="profile()" />
 
       <!-- Container Responsivo (Mobile-First -> Desktop 1024px) -->
-      <main class="mx-auto flex w-full max-w-5xl flex-col gap-14 px-4 py-8 sm:px-6 sm:py-12">
+      <main class="mx-auto flex w-full max-w-5xl flex-col gap-12 px-4 py-6 sm:gap-14 sm:px-6 sm:py-12">
         <!-- 1. Apresentação / Hero (Imagem 1) -->
         <app-hero-card class="block" [profile]="profile()" />
 
@@ -63,11 +63,36 @@ import { ToastService } from './services/toast.service';
         <!-- 6. // 05. CONEXÃO (Imagem 2) -->
         <app-contact-section class="block" [profile]="profile()" />
 
-        <!-- Rodapé discreto centralizado (IBM Plex Mono) -->
-        <footer class="border-t border-zinc-200 pt-8 pb-4 text-center dark:border-[#2E2E2E]">
-          <p class="font-mono text-xs sm:text-sm text-zinc-500 dark:text-[#A1A1AA]">
-            // {{ profile().footer.text }}
+        <!-- Rodapé (idêntico à referência) -->
+        <footer
+          class="flex flex-col items-center justify-between gap-4 border-t border-zinc-200 pt-8 pb-4 text-center sm:flex-row sm:text-left dark:border-[#2E2E2E]"
+        >
+          <p class="text-sm text-zinc-500 dark:text-[#A1A1AA]">
+            {{ profile().footer.text }}
           </p>
+
+          <a
+            href="#inicio"
+            aria-label="Voltar ao topo da página"
+            class="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-800 transition-colors duration-150 hover:text-[#D97706] dark:text-[#EDEDED] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] rounded"
+          >
+            <span>Voltar ao topo</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="transition-transform duration-150 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            >
+              <path d="m18 15-6-6-6 6"></path>
+            </svg>
+          </a>
         </footer>
       </main>
 

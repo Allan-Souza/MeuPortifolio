@@ -44,11 +44,11 @@ import { VcardService } from '../../services/vcard.service';
       </p>
 
       <!-- Linha de Ações (CTAs + Ícones Sociais) -->
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <div class="mt-7 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
         <!-- CTA Principal: Ver Projetos em Destaque -->
         <a
           href="#projetos"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-5 py-3 font-display text-sm font-bold text-[#121212] shadow-sm transition-all duration-150 hover:bg-[#D97706] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#121212]"
+          class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-5 py-3 font-display text-sm font-bold text-[#121212] shadow-sm transition-all duration-150 hover:bg-[#D97706] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#121212]"
         >
           <span>Ver Projetos em Destaque</span>
           <svg
@@ -70,7 +70,7 @@ import { VcardService } from '../../services/vcard.service';
         <!-- CTA Secundário: Entrar em Contato -->
         <a
           href="#contato"
-          class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 font-display text-sm font-semibold text-zinc-900 transition-all duration-150 hover:border-[#F59E0B] hover:text-[#D97706] active:scale-[0.98] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+          class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 font-display text-sm font-semibold text-zinc-900 transition-all duration-150 hover:border-[#F59E0B] hover:text-[#D97706] active:scale-[0.98] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
         >
           <span>Entrar em Contato</span>
         </a>
@@ -80,7 +80,7 @@ import { VcardService } from '../../services/vcard.service';
           type="button"
           (click)="onSaveContact()"
           aria-label="Salvar contato de Allan Victor na agenda (.vcf)"
-          class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 font-display text-sm font-semibold text-zinc-800 transition-all duration-150 hover:border-[#F59E0B] hover:text-[#D97706] active:scale-[0.98] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+          class="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 font-display text-sm font-semibold text-zinc-800 transition-all duration-150 hover:border-[#F59E0B] hover:text-[#D97706] active:scale-[0.98] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -108,7 +108,7 @@ import { VcardService } from '../../services/vcard.service';
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Abrir ou baixar Currículo em PDF"
-          class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 font-display text-sm font-semibold text-zinc-800 transition-all duration-150 hover:border-[#F59E0B] hover:text-[#D97706] active:scale-[0.98] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+          class="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3 font-display text-sm font-semibold text-zinc-800 transition-all duration-150 hover:border-[#F59E0B] hover:text-[#D97706] active:scale-[0.98] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:text-[#EDEDED] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -188,14 +188,14 @@ import { VcardService } from '../../services/vcard.service';
         </div>
       </div>
 
-      <!-- 4 Cards de Destaque (idêntico à base da Imagem 1) -->
-      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- 4 Cards de Destaque (2x2 no mobile, 4 colunas no desktop) -->
+      <div class="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         @for (card of profile().heroHighlights; track card.id) {
           <div
-            class="rounded-2xl border border-zinc-200 bg-white p-5 transition-colors duration-150 hover:border-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:hover:border-[#F59E0B]"
+            class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 transition-colors duration-150 hover:border-[#F59E0B] dark:border-[#2E2E2E] dark:bg-[#1E1E1E] dark:hover:border-[#F59E0B]"
           >
             <span
-              class="block font-mono text-[11px] font-semibold uppercase tracking-wider"
+              class="block font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider"
               [class]="
                 card.accent === 'emerald'
                   ? 'text-emerald-600 dark:text-emerald-400'
@@ -208,7 +208,7 @@ import { VcardService } from '../../services/vcard.service';
             </span>
 
             <h2
-              class="mt-2 font-display text-base font-bold leading-snug text-zinc-900 dark:text-[#EDEDED]"
+              class="mt-1.5 sm:mt-2 font-display text-sm sm:text-base font-bold leading-snug text-zinc-900 dark:text-[#EDEDED]"
             >
               {{ card.title }}
             </h2>
