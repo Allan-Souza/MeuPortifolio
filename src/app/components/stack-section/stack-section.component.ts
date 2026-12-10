@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section aria-labelledby="section-stack" class="flex flex-col gap-3.5">
+    <section id="habilidades" aria-labelledby="section-stack" class="scroll-mt-24 flex flex-col gap-3.5">
       <h2
         id="section-stack"
         class="font-mono text-sm font-medium tracking-wider text-[#D97706] dark:text-[#F59E0B]"
@@ -26,18 +26,10 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
           }
         </ul>
       </div>
-
-      <!-- Rodapé discreto centralizado (IBM Plex Mono) -->
-      <footer class="pt-6 pb-3 text-center">
-        <p class="font-mono text-xs sm:text-sm text-zinc-500 dark:text-[#A1A1AA]">
-          {{ footerText() }}
-        </p>
-      </footer>
     </section>
   `
 })
 export class StackSectionComponent {
   readonly codeComment = input.required<string>();
   readonly items = input.required<string[]>();
-  readonly footerText = input.required<string>();
 }

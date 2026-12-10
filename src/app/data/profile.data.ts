@@ -1,6 +1,19 @@
 export type SocialIconName = 'linkedin' | 'github' | 'instagram' | 'mail';
 export type ProjectLinkIconName = 'github' | 'external-link' | 'arrow-up-right' | 'code';
 
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface HeroHighlightItem {
+  id: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  accent?: 'amber' | 'emerald' | 'neutral';
+}
+
 export interface SocialLinkItem {
   id: string;
   title: string;
@@ -35,7 +48,26 @@ export interface TimelineItem {
   current?: boolean;
 }
 
+export interface ContactSectionData {
+  codeComment: string;
+  title: string;
+  subtitle: string;
+  linkedinDisplay: string;
+  githubDisplay: string;
+  phoneDisplay: string;
+  whatsappUrl: string;
+  locationDisplay: string;
+  responseNote: string;
+}
+
 export interface ProfileData {
+  navbar: {
+    brandName: string;
+    brandSubtitle: string;
+    ctaLabel: string;
+    ctaHref: string;
+    links: NavItem[];
+  };
   statusBadge: {
     text: string;
     pulseColor: 'amber' | 'green';
@@ -47,6 +79,7 @@ export interface ProfileData {
     initials: string;
     avatarUrl?: string;
     headline: string;
+    summary: string;
     jobTitle: string;
     organization: string;
     location: string;
@@ -58,6 +91,7 @@ export interface ProfileData {
     instagramUrl: string;
     resumePdfUrl: string;
   };
+  heroHighlights: HeroHighlightItem[];
   ctas: {
     primaryLabel: string;
     secondaryLabel: string;
@@ -80,6 +114,7 @@ export interface ProfileData {
       codeComment: string;
       items: string[];
     };
+    contact: ContactSectionData;
   };
   footer: {
     text: string;
@@ -87,8 +122,22 @@ export interface ProfileData {
 }
 
 export const PROFILE_DATA: ProfileData = {
+  navbar: {
+    brandName: 'Allan Victor',
+    brandSubtitle: 'Software Engineer',
+    ctaLabel: 'Falar Comigo',
+    ctaHref: '#contato',
+    links: [
+      { label: 'Início', href: '#inicio' },
+      { label: 'Sobre Mim', href: '#sobre' },
+      { label: 'Projetos', href: '#projetos' },
+      { label: 'Trajetória', href: '#trajetoria' },
+      { label: 'Habilidades', href: '#habilidades' },
+      { label: 'Contato', href: '#contato' }
+    ]
+  },
   statusBadge: {
-    text: 'DISPONÍVEL PARA NETWORKING',
+    text: 'Disponível para projetos & oportunidades • Recife, PE',
     pulseColor: 'green'
   },
 
@@ -99,7 +148,9 @@ export const PROFILE_DATA: ProfileData = {
     lastName: 'Victor',
     initials: 'AV',
     avatarUrl: '', // Deixe vazio para exibir o placeholder estilizado "AV"
-    headline: 'Engenharia de Software • Fullstack Dev • Google Student Ambassador',
+    headline: 'Engenheiro de Software Full-Stack, Arquitetura de Sistemas & IA Aplicada',
+    summary:
+      'Construo aplicações escaláveis de ponta a ponta — unindo código limpo, arquitetura em nuvem, validação de produto e auditoria crítica com Inteligência Artificial.',
     jobTitle: 'Fullstack Developer & Software Engineer',
     organization: 'KinaTech',
     location: 'Recife, PE - Brasil',
@@ -111,6 +162,36 @@ export const PROFILE_DATA: ProfileData = {
     instagramUrl: 'https://www.instagram.com/allanrodrigues.code/',
     resumePdfUrl: '/Allan Victor Rodrigues Souza.pdf'
   },
+  heroHighlights: [
+    {
+      id: 'formacao',
+      category: 'FORMAÇÃO',
+      title: 'Engenharia de Software',
+      subtitle: 'Jala University (2027)',
+      accent: 'amber'
+    },
+    {
+      id: 'graduacao',
+      category: 'GRADUAÇÃO',
+      title: 'Graduado em ADS',
+      subtitle: 'Estácio (2025)',
+      accent: 'amber'
+    },
+    {
+      id: 'experiencia',
+      category: 'EXPERIÊNCIA',
+      title: 'Dev Full-Stack',
+      subtitle: 'KinaTech (Estágio)',
+      accent: 'neutral'
+    },
+    {
+      id: 'comunidade',
+      category: 'COMUNIDADE & IA',
+      title: 'Embaixador Estudantil',
+      subtitle: 'Google Gemini (2026)',
+      accent: 'emerald'
+    }
+  ],
   ctas: {
     primaryLabel: 'Salvar Contato',
     secondaryLabel: 'Currículo PDF'
@@ -238,7 +319,7 @@ export const PROFILE_DATA: ProfileData = {
           description:
             'Formação de nível superior com foco em todo o processo de desenvolvimento de projetos de software.',
           current: false
-        },
+        }
       ]
     },
     stack: {
@@ -253,6 +334,18 @@ export const PROFILE_DATA: ProfileData = {
         'Git',
         'Clean Architecture'
       ]
+    },
+    contact: {
+      codeComment: '// 05. CONEXÃO',
+      title: 'Vamos Conversar?',
+      subtitle:
+        'Aberto a oportunidades como Engenheiro de Software, projetos freelance, mentorias técnicas ou parcerias em tecnologia e IA.',
+      linkedinDisplay: '/in/allan-souza-dev',
+      githubDisplay: 'github.com/Allan-Souza',
+      phoneDisplay: '(81) 98592-5622',
+      whatsappUrl: 'https://wa.me/5581985925622',
+      locationDisplay: 'Região Metropolitana do Recife, PE — Brasil',
+      responseNote: 'Resposta rápida por e-mail ou WhatsApp.'
     }
   },
   footer: {

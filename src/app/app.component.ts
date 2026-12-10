@@ -1,34 +1,36 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { PROFILE_DATA, ProfileData } from './data/profile.data';
+import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroCardComponent } from './components/hero-card/hero-card.component';
-import { SocialLinksComponent } from './components/social-links/social-links.component';
 import { AboutSectionComponent } from './components/about-section/about-section.component';
 import { ProjectsSectionComponent } from './components/projects-section/projects-section.component';
 import { TimelineSectionComponent } from './components/timeline-section/timeline-section.component';
 import { StackSectionComponent } from './components/stack-section/stack-section.component';
+import { ContactSectionComponent } from './components/contact-section/contact-section.component';
 import { ToastService } from './services/toast.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
+    NavbarComponent,
     HeroCardComponent,
-    SocialLinksComponent,
     AboutSectionComponent,
     ProjectsSectionComponent,
     TimelineSectionComponent,
-    StackSectionComponent
+    StackSectionComponent,
+    ContactSectionComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="min-h-dvh w-full bg-retro-grid px-4 py-8 sm:py-12">
-      <!-- Container Mobile-First centralizado com espaçamento vertical amplo -->
-      <main class="mx-auto flex w-full max-w-[480px] flex-col gap-9">
-        <!-- 1. Cabeçalho & Primeira Dobra -->
-        <app-hero-card class="block" [profile]="profile()" />
+    <div class="min-h-dvh w-full bg-retro-grid">
+      <!-- Navbar Sticky com Navegação + ThemeToggle + Botão Falar Comigo -->
+      <app-navbar class="block" [profile]="profile()" />
 
-        <!-- Links Rápidos (Grid 2x2) -->
-        <app-social-links class="block -mt-3" [links]="profile().socialLinks" />
+      <!-- Container Responsivo (Mobile-First -> Desktop 1024px) -->
+      <main class="mx-auto flex w-full max-w-5xl flex-col gap-14 px-4 py-8 sm:px-6 sm:py-12">
+        <!-- 1. Apresentação / Hero (Imagem 1) -->
+        <app-hero-card class="block" [profile]="profile()" />
 
         <!-- 2. // 01. SOBRE -->
         <app-about-section
@@ -51,16 +53,25 @@ import { ToastService } from './services/toast.service';
           [items]="profile().sections.timeline.items"
         />
 
-        <!-- 5. // 04. STACK e Rodapé -->
+        <!-- 5. // 04. STACK / HABILIDADES -->
         <app-stack-section
           class="block"
           [codeComment]="profile().sections.stack.codeComment"
           [items]="profile().sections.stack.items"
-          [footerText]="profile().footer.text"
         />
+
+        <!-- 6. // 05. CONEXÃO (Imagem 2) -->
+        <app-contact-section class="block" [profile]="profile()" />
+
+        <!-- Rodapé discreto centralizado (IBM Plex Mono) -->
+        <footer class="border-t border-zinc-200 pt-8 pb-4 text-center dark:border-[#2E2E2E]">
+          <p class="font-mono text-xs sm:text-sm text-zinc-500 dark:text-[#A1A1AA]">
+            // {{ profile().footer.text }}
+          </p>
+        </footer>
       </main>
 
-      <!-- Toast de Feedback Visual (E-mail copiado / Contato baixado) -->
+      <!-- Toast de Feedback Visual (E-mail copiado / Contato baixado / Envio) -->
       @if (toastService.toast(); as activeToast) {
         <div
           role="status"

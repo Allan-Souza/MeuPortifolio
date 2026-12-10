@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section aria-labelledby="section-about" class="flex flex-col gap-3.5">
+    <section id="sobre" aria-labelledby="section-about" class="scroll-mt-24 flex flex-col gap-3.5">
       <h2
         id="section-about"
         class="font-mono text-sm font-medium tracking-wider text-[#D97706] dark:text-[#F59E0B]"

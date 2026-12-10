@@ -6,7 +6,7 @@ import { TimelineItem } from '../../data/profile.data';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section aria-labelledby="section-timeline" class="flex flex-col gap-3.5">
+    <section id="trajetoria" aria-labelledby="section-timeline" class="scroll-mt-24 flex flex-col gap-3.5">
       <h2
         id="section-timeline"
         class="font-mono text-sm font-medium tracking-wider text-[#D97706] dark:text-[#F59E0B]"
